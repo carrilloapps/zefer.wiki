@@ -55,6 +55,8 @@ Nothing is uploaded — see [How It Works](How-It-Works) for the step-by-step al
 | Privacy, GDPR/CCPA/LGPD | [Privacy and Compliance](Privacy-and-Compliance) |
 | Develop & contribute | [Contributing](Contributing) |
 | Common questions | [FAQ](FAQ) |
+| How Zefer compares to other tools | [Comparisons](Comparisons) |
+| Versioning & release process | [Releases and Versioning](Releases-and-Versioning) |
 | Plain-language definitions of every term | [Glossary](Glossary) |
 
 ## License

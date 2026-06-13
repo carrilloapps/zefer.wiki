@@ -6,6 +6,7 @@
 - [Getting Started](Getting-Started)
 - [How It Works](How-It-Works)
 - [Install and Self-Hosting](Install-and-Self-Hosting)
+- [Comparisons](Comparisons)
 - [FAQ](FAQ)
 
 **Security**
@@ -27,6 +28,7 @@
 **Project**
 - [Architecture and Tech Stack](Architecture-and-Tech-Stack)
 - [Contributing](Contributing)
+- [Releases and Versioning](Releases-and-Versioning)
 
 **Reference**
 - [Glossary](Glossary)
