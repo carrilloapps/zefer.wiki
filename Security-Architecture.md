@@ -1,6 +1,13 @@
 # Security Architecture
 
-This page describes Zefer's cryptographic design, the key-derivation chain, and the threat model. All cryptography uses the browser's native **Web Crypto API** (`crypto.subtle`); Zefer ships no custom crypto primitives.
+This page describes Zefer's cryptographic design — first in plain language, then with the exact parameters an expert can verify. All cryptography uses the browser's audited [Web Crypto API](Glossary#web-crypto-api); Zefer ships **no** custom crypto. New terms link to the [Glossary](Glossary).
+
+## In plain language
+
+1. You give a **passphrase**. By itself it is a weak, human key.
+2. Zefer runs it through a deliberately slow "key-stretching" recipe ([PBKDF2](Glossary#pbkdf2)) mixed with a random [salt](Glossary#salt), producing a strong 256-bit key. The slowness is the point: it makes guessing millions of passphrases very expensive.
+3. That key locks your data with [AES-256-GCM](Glossary#aes-256-gcm) — a lock that also adds a tamper-proof [seal](Glossary#authentication-tag).
+4. Only the locked result and a tiny, non-secret label leave your screen (as a file). The makers of Zefer never receive your key or your data.
 
 ## Primitives
 
@@ -12,67 +19,86 @@ This page describes Zefer's cryptographic design, the key-derivation chain, and 
 | Randomness | `crypto.getRandomValues` | salts, IVs, generated keys |
 | Compression (optional) | Gzip / Deflate | via `CompressionStream`, **before** encryption |
 
-AES-GCM is an *authenticated* cipher: it provides confidentiality **and** integrity. Any modification to the ciphertext (or associated data) causes decryption to fail, so tampering is detected automatically.
+[AES-GCM](Glossary#aes-256-gcm) is an *authenticated* cipher: confidentiality **and** integrity. Any modification to the ciphertext makes decryption fail, so tampering is detected.
 
 ## Key-derivation chain
 
-```
-passphrase
-  └─(if dual)─► combine(passphrase, secondPassphrase) via the separator \x00ZEFER_DUAL\x00
-       └─► PBKDF2-SHA256(combined, salt[32 bytes], iterations) ─► 256-bit AES key
-            └─► AES-256-GCM(key, iv[12 bytes], payload) ─► ciphertext (+16-byte tag)
+```mermaid
+flowchart TD
+  PP["Passphrase"]
+  P2["Second passphrase<br/>(dual mode only)"]
+  PP --> CMB{"Dual mode?"}
+  P2 --> CMB
+  CMB -->|"yes"| COMB["Combine the two secrets<br/>(fixed separator)"]
+  CMB -->|"no"| KDF
+  COMB --> KDF["PBKDF2-SHA256<br/>32-byte salt · iterations (300k/600k/1M)"]
+  KDF --> KEY["256-bit AES key"]
+  IVN["Random 12-byte IV"] --> GCM
+  KEY --> GCM["AES-256-GCM"]
+  PAY["Payload"] --> GCM
+  GCM --> CT["Ciphertext + 16-byte tag"]
 ```
 
-- **Salt** is 32 random bytes generated per file; it makes precomputation/rainbow-table attacks infeasible and ensures the same passphrase yields different keys across files.
-- **Iterations** default to **600,000** and can be set to 300k, 600k, or 1,000,000 (mapped from the `standard` / `high` / `maximum` security levels). Higher iterations increase brute-force cost linearly.
-- **IV** is 12 random bytes. For chunked encryption, each chunk uses a **unique IV** derived from the base IV XOR the chunk index (unsigned 32-bit), so no `(key, IV)` pair is ever reused.
+- **Salt** (32 random bytes per file) defeats precomputation and ensures the same passphrase yields different keys across files.
+- **Iterations** default to 600,000 (selectable 300k / 600k / 1,000,000). Higher = linearly more brute-force cost.
+- **IV** (12 random bytes). For chunked data, each chunk's IV is unique (base IV XOR chunk index), so no `(key, IV)` pair repeats.
+
+## What is visible vs. what is sealed
+
+The only readable part of a `.zefer` file is a small non-secret label. Everything sensitive is locked inside the ciphertext:
+
+```mermaid
+flowchart LR
+  subgraph PUB["🔓 Public header — readable by anyone"]
+    direction TB
+    H1["iterations"]
+    H2["compression"]
+    H3["mode (text/file)"]
+    H4["optional hint / note"]
+  end
+  subgraph SEAL["🔒 Sealed inside AES-256-GCM"]
+    direction TB
+    S1["your content"]
+    S2["file name / type / size"]
+    S3["expiration"]
+    S4["secret-question hash"]
+    S5["allowed IPs"]
+    S6["max attempts"]
+  end
+```
+
+Because expiration, IP rules, the secret question, and attempt limits live **inside** the ciphertext, nobody without the passphrase can read or edit them, and GCM authentication guarantees they were not altered.
 
 ## Chunked encryption
 
-Payloads are encrypted in **16 MB chunks**. Each chunk is independently sealed with AES-256-GCM under the same key but a distinct IV, and a 16-byte tag is appended (the Web Crypto API output layout). Benefits:
+Payloads are encrypted in **16 MB [chunks](Glossary#chunk)**, each sealed independently with a distinct IV and its own 16-byte tag. Benefits: bounded memory (huge files don't need one giant buffer), per-chunk integrity, and streaming-friendly framing (each chunk is length-prefixed — see [Binary File Format](Binary-File-Format)).
 
-- Constant, bounded memory use — large files do not have to fit in one buffer.
-- Per-chunk integrity — corruption or tampering is localized and detected.
-- Streaming-friendly framing — each chunk is length-prefixed (see [Binary File Format](Binary-File-Format)).
+## Dual passphrase & reveal key
 
-## What is and isn't encrypted
-
-| Visible without passphrase (public header) | Sealed inside the AES-256-GCM payload |
-|---|---|
-| PBKDF2 iterations | Decrypted content (text or file bytes) |
-| Compression method | File name, MIME type, size |
-| Content mode (text/file) | `createdAt` / `expiresAt` timestamps |
-| Optional **hint** and **note** (you choose to include them) | Hashed secret-question answer + the question |
-| Salt and base IV (public by design) | Allowed-IP allowlist |
-| Reveal-key presence (ZEFR3) | Max-attempts limit |
-
-Putting expiration, IP rules, the secret question, and attempt limits **inside** the ciphertext means they cannot be read or edited by anyone without the passphrase, and GCM authentication guarantees they were not altered.
-
-## Dual passphrase (two-person rule)
-
-When dual mode is enabled, two passphrases are concatenated with a fixed separator (`\x00ZEFER_DUAL\x00`) before key derivation. Both are required to derive the key; neither alone is sufficient. This supports two-person authorization workflows.
-
-## Reveal key
-
-A reveal key lets you share a file so the recipient can open it **without ever seeing the main passphrase**. The file is stored in the **ZEFR3** format with two independently encrypted blocks (a main block and a reveal block). See [Security Features](Security-Features) and [Binary File Format](Binary-File-Format).
+- **[Dual passphrase](Glossary#dual-passphrase):** two secrets are combined before key derivation; both are required. Good for two-person authorization.
+- **[Reveal key](Glossary#reveal-key):** share a file so the recipient can open it without ever seeing the main passphrase. Stored as the **ZEFR3** format with two independently encrypted blocks.
 
 ## Threat model
 
 **Protected against**
 
-- **Server compromise / data breach** — there is no server storing your data; nothing is uploaded.
-- **Passive interception** — a `.zefer` file is ciphertext; intercepting it reveals only the public header.
-- **Tampering** — GCM authentication detects any modification.
-- **Offline brute force** — mitigated by 256-bit keys and high-iteration PBKDF2; strength depends on passphrase entropy (use the [Password Generator and Analyzer](Password-Generator-and-Analyzer)).
-- **Metadata snooping** — security metadata is encrypted, not in the public header.
+- **Server compromise / data breach** — there is no server holding your data.
+- **Passive interception** — a `.zefer` file is ciphertext; only the public header is readable.
+- **Tampering** — GCM authentication detects any change.
+- **Offline brute force** — mitigated by 256-bit keys and high-iteration PBKDF2; ultimate strength depends on passphrase [entropy](Glossary#entropy) (use the [Password Generator and Analyzer](Password-Generator-and-Analyzer)).
+- **Metadata snooping** — sensitive metadata is encrypted, not in the public header.
 
 **Not a substitute for**
 
-- **A weak passphrase.** All security ultimately rests on passphrase entropy. Generate strong keys.
-- **Endpoint security.** If the device running the browser is compromised (malware, keylogger), no client-side tool can help.
-- **Access controls as cryptographic guarantees.** IP allowlists and max-attempts are enforced by the client at decryption time; they raise the bar but are policy checks, not cryptography. The *content* is always protected by AES-256-GCM.
-- **Post-quantum threats to the asymmetric layer** — Zefer is symmetric (AES-256), which retains an effective 128-bit security margin under Grover's algorithm; there is no public-key component to break.
+- **A weak passphrase** — all security ultimately rests on passphrase entropy.
+- **Endpoint security** — a compromised device (malware, keylogger) defeats any client-side tool.
+- **Treating access controls as cryptography** — IP allowlists and max-attempts are client-enforced policy checks; they raise the bar but the *content's* confidentiality always rests on AES-256-GCM.
+- **Post-quantum worries about a key-exchange layer** — there is none; AES-256 retains a ~128-bit margin under [Grover's algorithm](Glossary#post-quantum).
 
 ## Reporting vulnerabilities
 
-See the project's [Security Policy](https://github.com/carrilloapps/zefer/security/policy) and the `/security` page on the site for responsible-disclosure guidelines.
+See the project's [Security Policy](https://github.com/carrilloapps/zefer/security/policy) and the `/security` page for responsible-disclosure guidelines.
+
+---
+
+📖 **Glossary — terms on this page:** [AES-256-GCM](Glossary#aes-256-gcm) · [PBKDF2](Glossary#pbkdf2) · [salt](Glossary#salt) · [IV](Glossary#initialization-vector-iv) · [authentication tag](Glossary#authentication-tag) · [key derivation](Glossary#key-derivation) · [chunk](Glossary#chunk) · [dual passphrase](Glossary#dual-passphrase) · [reveal key](Glossary#reveal-key) · [entropy](Glossary#entropy) · [zero-knowledge](Glossary#zero-knowledge). Full list in the [Glossary](Glossary).

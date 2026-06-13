@@ -96,3 +96,7 @@ console.log(key, report.score, report.entropy);
 - **In-memory operation** — needs RAM roughly equal to input + output size. For Lambda/microservices, allocate ≥512 MB for ~100 MB payloads.
 - **Cross-compatibility** — files produced by the library open in the web app and the CLI, and vice versa.
 - Full API reference: `docs/LIBRARY.md` in the [zefer-cli repository](https://github.com/carrilloapps/zefer-cli).
+
+---
+
+📖 **Glossary — terms on this page:** [ZEFB3 / ZEFR3](Glossary#zefb3--zefr3) · [PBKDF2](Glossary#pbkdf2) · [compression](Glossary#compression) · [entropy](Glossary#entropy) · [post-quantum](Glossary#post-quantum). Full list in the [Glossary](Glossary).

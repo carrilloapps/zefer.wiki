@@ -38,3 +38,7 @@ Follow responsible disclosure via the [Security Policy](https://github.com/carri
 
 ### Who made Zefer?
 [José Carrillo](https://github.com/carrilloapps). The project is open source (MIT) at https://github.com/carrilloapps/zefer.
+
+---
+
+📖 **Glossary — terms on this page:** [AES-256-GCM](Glossary#aes-256-gcm) · [PBKDF2](Glossary#pbkdf2) · [zero-knowledge](Glossary#zero-knowledge) · [public header](Glossary#public-header) · [MCP](Glossary#mcp) · [ZEFB3 / ZEFR3](Glossary#zefb3--zefr3) · [entropy](Glossary#entropy). Full list in the [Glossary](Glossary).

@@ -38,3 +38,7 @@ The `/privacy` and `/terms` pages document this in full (and are intentionally `
 - **Inspect a `.zefer` file** — use the [.zefer File Analyzer](zefer-File-Analyzer) to confirm only the public header is readable; everything else is AES-256-GCM ciphertext.
 
 See [Security Architecture](Security-Architecture) for the cryptographic guarantees and threat model.
+
+---
+
+📖 **Glossary — terms on this page:** [zero-knowledge](Glossary#zero-knowledge) · [client-side](Glossary#client-side) · [AES-256-GCM](Glossary#aes-256-gcm) · [hash (SHA-256)](Glossary#hash-sha-256). Full list in the [Glossary](Glossary).

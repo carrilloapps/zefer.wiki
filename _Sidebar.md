@@ -27,3 +27,6 @@
 **Project**
 - [Architecture and Tech Stack](Architecture-and-Tech-Stack)
 - [Contributing](Contributing)
+
+**Reference**
+- [Glossary](Glossary)

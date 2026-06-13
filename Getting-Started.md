@@ -58,3 +58,7 @@ The same engine and `.zefer` format are available from the **[CLI](CLI)**, an **
 - **[How It Works](How-It-Works)** — the full step-by-step flow.
 - **[Security Features](Security-Features)** — expiration, dual key, reveal key, secret question, IP allowlist.
 - **[Security Architecture](Security-Architecture)** — the cryptography behind it all.
+
+---
+
+📖 **Glossary — terms on this page:** [zero-knowledge](Glossary#zero-knowledge) · [client-side](Glossary#client-side) · [AES-256-GCM](Glossary#aes-256-gcm) · [chunk](Glossary#chunk) · [reveal key](Glossary#reveal-key) · [dual passphrase](Glossary#dual-passphrase). Full list in the [Glossary](Glossary).

@@ -57,3 +57,7 @@ When cutting a release, update **all** of these together:
 ## Reporting security issues
 
 Please follow responsible disclosure — see the [Security Policy](https://github.com/carrilloapps/zefer/security/policy) and the `/security` page rather than opening a public issue for vulnerabilities.
+
+---
+
+📖 **Glossary — terms on this page:** [public header](Glossary#public-header) · [AES-256-GCM](Glossary#aes-256-gcm) · [IV](Glossary#initialization-vector-iv) · [PBKDF2](Glossary#pbkdf2). Full list in the [Glossary](Glossary).

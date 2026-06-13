@@ -59,3 +59,7 @@ Both the encrypt and decrypt forms read query parameters from the URL on mount, 
 - **Sensitive values are not retained.** `p`, `p2`, `r`, and `a` are cleared from the address bar immediately after being read, to avoid leaving secrets in history or referrers. Even so, treat any link containing them as sensitive.
 - `security` (`s`) **overrides** `iterations` (`i`) when both are present.
 - For non-interactive or scripted use, prefer the **[CLI](CLI)** or the **[Library](Library)** over URL parameters.
+
+---
+
+📖 **Glossary — terms on this page:** [dual passphrase](Glossary#dual-passphrase) · [reveal key](Glossary#reveal-key) · [secret question](Glossary#secret-question) · [TTL / expiration](Glossary#ttl--expiration) · [PBKDF2](Glossary#pbkdf2) · [compression](Glossary#compression). Full list in the [Glossary](Glossary).

@@ -145,3 +145,7 @@ zefer decrypt secrets.zefer -p "$ZEFER_PASS" | jq '.api_key'
 # Verify a wrong passphrase exits non-zero
 if ! zefer decrypt file.zefer -p wrong 2>/dev/null; then echo "wrong passphrase (expected)"; fi
 ```
+
+---
+
+📖 **Glossary — terms on this page:** [AES-256-GCM](Glossary#aes-256-gcm) · [PBKDF2](Glossary#pbkdf2) · [dual passphrase](Glossary#dual-passphrase) · [reveal key](Glossary#reveal-key) · [secret question](Glossary#secret-question) · [TTL / expiration](Glossary#ttl--expiration) · [compression](Glossary#compression) · [MCP](Glossary#mcp) · [entropy](Glossary#entropy). Full list in the [Glossary](Glossary).

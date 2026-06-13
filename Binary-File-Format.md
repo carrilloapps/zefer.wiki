@@ -1,6 +1,30 @@
 # Binary File Format
 
-A `.zefer` file is a compact binary container. There are two current formats — **ZEFB3** (single key) and **ZEFR3** (with a reveal key) — plus legacy formats kept for backward-compatible decryption. All multi-byte lengths are **big-endian**. Files are byte-for-byte compatible across the web app, the [CLI](CLI), and the [Library](Library).
+A `.zefer` file is a compact binary container. There are two current formats — **ZEFB3** (single key) and **ZEFR3** (with a reveal key) — plus legacy formats kept for backward-compatible decryption. All multi-byte lengths are [big-endian](Glossary#big-endian). Files are byte-for-byte compatible across the web app, the [CLI](CLI), and the [Library](Library).
+
+## Structure at a glance
+
+```mermaid
+flowchart TB
+  subgraph ZEFB3["ZEFB3 — single passphrase"]
+    direction TB
+    M1["Magic: ZEFB3 (5 bytes)"]
+    H1["Public header (length-prefixed JSON)"]
+    SI1["Salt (32B) + base IV (12B)"]
+    CH1["Encrypted chunks<br/>each: 4-byte length + AES-256-GCM + tag"]
+    M1 --> H1 --> SI1 --> CH1
+  end
+  subgraph ZEFR3["ZEFR3 — adds a reveal key"]
+    direction TB
+    M2["Magic: ZEFR3 (5 bytes)"]
+    H2["Public header (length-prefixed JSON)"]
+    MB["Main block: salt + IV + chunks"]
+    RB["Reveal block: salt + IV + chunks"]
+    M2 --> H2 --> MB --> RB
+  end
+```
+
+The byte-exact layouts follow.
 
 ## ZEFB3 — single key (primary format)
 
@@ -97,3 +121,7 @@ These are supported for **backward-compatible decryption only**. New files are a
 ## Inspecting a file
 
 You can examine a `.zefer` file's public header and structure **without the passphrase** using the [.zefer File Analyzer](zefer-File-Analyzer) (web) or `zefer info` ([CLI](CLI)). Security metadata remains invisible because it is encrypted.
+
+---
+
+📖 **Glossary — terms on this page:** [ZEFB3 / ZEFR3](Glossary#zefb3--zefr3) · [big-endian](Glossary#big-endian) · [public header](Glossary#public-header) · [payload](Glossary#payload) · [salt](Glossary#salt) · [IV](Glossary#initialization-vector-iv) · [authentication tag](Glossary#authentication-tag) · [chunk](Glossary#chunk) · [reveal key](Glossary#reveal-key) · [hash (SHA-256)](Glossary#hash-sha-256). Full list in the [Glossary](Glossary).

@@ -70,3 +70,7 @@ Two themes (`[data-theme="dark"]` / `light`) driven entirely by CSS variables �
 161 Vitest tests across the crypto, format, password, compression, and IP modules; 100% statement/function/line coverage, ~99% branch. Run `npm test` (single run) or `npm run test:watch`.
 
 See **[Contributing](Contributing)** for development setup and conventions.
+
+---
+
+📖 **Glossary — terms on this page:** [client-side](Glossary#client-side) · [Web Crypto API](Glossary#web-crypto-api) · [AES-256-GCM](Glossary#aes-256-gcm) · [PBKDF2](Glossary#pbkdf2) · [chunk](Glossary#chunk) · [public header](Glossary#public-header). Full list in the [Glossary](Glossary).

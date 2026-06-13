@@ -43,3 +43,7 @@ Because the app is client-side, you can deploy the production build to any stati
 ## Native apps
 
 Native desktop/mobile builds are noted as **coming soon** on the install page; until then, the PWA install gives an app-like experience on every platform.
+
+---
+
+📖 **Glossary — terms on this page:** [PWA](Glossary#pwa) · [client-side](Glossary#client-side) · [zero-knowledge](Glossary#zero-knowledge). Full list in the [Glossary](Glossary).

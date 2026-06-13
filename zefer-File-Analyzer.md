@@ -35,3 +35,7 @@ Because Zefer seals expiration, IP rules, the secret question, and attempt limit
 
 - `zefer info <file>` — the public-header summary ([CLI](CLI)).
 - `zefer_inspect` — the deep analysis as an MCP tool ([MCP Server](MCP-Server)).
+
+---
+
+📖 **Glossary — terms on this page:** [public header](Glossary#public-header) · [ZEFB3 / ZEFR3](Glossary#zefb3--zefr3) · [PBKDF2](Glossary#pbkdf2) · [salt](Glossary#salt) · [IV](Glossary#initialization-vector-iv) · [authentication tag](Glossary#authentication-tag) · [entropy](Glossary#entropy) · [hash (SHA-256)](Glossary#hash-sha-256) · [chunk](Glossary#chunk). Full list in the [Glossary](Glossary).

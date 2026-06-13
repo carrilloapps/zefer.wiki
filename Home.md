@@ -9,6 +9,21 @@
 
 > Files created by the web app, the CLI, and the library are **fully cross-compatible** — identical binary format and cryptographic parameters.
 
+## How it fits together
+
+```mermaid
+flowchart LR
+  subgraph YOU["Your device (browser / CLI / app)"]
+    A["Text or file"] --> B["Lock with AES-256-GCM<br/>key from your passphrase"]
+    B --> C[(".zefer file")]
+  end
+  C --> D["Share anywhere<br/>(email, chat, drive)"]
+  D --> E["Recipient's device"]
+  E -->|"passphrase"| F["Original text or file"]
+```
+
+Nothing is uploaded — see [How It Works](How-It-Works) for the step-by-step algorithm and diagrams, and the [Glossary](Glossary) if any term is new.
+
 ## What makes Zefer different
 
 - **Zero-knowledge & client-side.** Encryption and decryption run entirely in the browser via the Web Crypto API. Passphrases and keys never leave your device. There are no accounts, cookies, or trackers.
@@ -40,7 +55,12 @@
 | Privacy, GDPR/CCPA/LGPD | [Privacy and Compliance](Privacy-and-Compliance) |
 | Develop & contribute | [Contributing](Contributing) |
 | Common questions | [FAQ](FAQ) |
+| Plain-language definitions of every term | [Glossary](Glossary) |
 
 ## License
 
 MIT © José Carrillo. See the repository [`LICENSE`](https://github.com/carrilloapps/zefer/blob/main/LICENSE).
+
+---
+
+📖 **New to the terminology?** Every technical word in this wiki is defined in plain language in the **[Glossary](Glossary)**.

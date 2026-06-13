@@ -52,3 +52,7 @@ Setup guides are provided for **Claude Code** (incl. `claude mcp add`), **Claude
 The MCP server is stdio-based, dependency-free, and runs **entirely locally** — no network, no telemetry. Files it produces are the same `.zefer` format as the web app, CLI, and library, so they interoperate seamlessly.
 
 See also: [CLI](CLI) · [Library](Library).
+
+---
+
+📖 **Glossary — terms on this page:** [MCP](Glossary#mcp) · [AES-256-GCM](Glossary#aes-256-gcm) · [entropy](Glossary#entropy) · [post-quantum](Glossary#post-quantum) · [zero-knowledge](Glossary#zero-knowledge). Full list in the [Glossary](Glossary).

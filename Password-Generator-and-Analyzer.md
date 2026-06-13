@@ -40,3 +40,7 @@ Paste any password for a live report:
 ## Beyond the browser
 
 The same engine is available as `zefer keygen` / `zefer analyze` in the [CLI](CLI), as the `zefer_keygen` / `zefer_analyze_password` tools in the [MCP Server](MCP-Server), and as `generateWithOptions` / `analyzePassword` in the [Library](Library).
+
+---
+
+📖 **Glossary — terms on this page:** [entropy](Glossary#entropy) · [brute force](Glossary#brute-force) · [symmetric key](Glossary#symmetric-key) · [post-quantum](Glossary#post-quantum) · [hash (SHA-256)](Glossary#hash-sha-256). Full list in the [Glossary](Glossary).

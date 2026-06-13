@@ -71,3 +71,7 @@ zefer encrypt secret.txt \
 ```
 
 See **[URL Parameters](URL-Parameters)** to trigger the same options from a link.
+
+---
+
+📖 **Glossary — terms on this page:** [dual passphrase](Glossary#dual-passphrase) · [reveal key](Glossary#reveal-key) · [secret question](Glossary#secret-question) · [TTL / expiration](Glossary#ttl--expiration) · [compression](Glossary#compression) · [PBKDF2](Glossary#pbkdf2) · [public header](Glossary#public-header) · [chunk](Glossary#chunk). Full list in the [Glossary](Glossary).
