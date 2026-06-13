@@ -5,8 +5,10 @@
 **Guides**
 - [Getting Started](Getting-Started)
 - [How It Works](How-It-Works)
+- [Examples and Recipes](Examples-and-Recipes)
 - [Install and Self-Hosting](Install-and-Self-Hosting)
 - [Comparisons](Comparisons)
+- [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 
 **Security**
